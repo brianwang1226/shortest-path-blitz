@@ -11,8 +11,12 @@ from heapq import heappop, heappush
 
 
 def main():
-    in_dir = "/input"
-    out_dir = "/output"
+    # The harness mounts the case at /input and the answers at /output in
+    # its sandbox; on every driver it also names them in the environment
+    # (MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR), which is the only form
+    # the process driver provides. Env first, literal path as fallback.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = sorted(n for n in os.listdir(in_dir) if n.endswith(".in"))
     in_name = names[0]
     in_path = os.path.join(in_dir, in_name)
